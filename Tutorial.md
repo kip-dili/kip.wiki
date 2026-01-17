@@ -1,5 +1,3 @@
-# Kip Guide
-
 Hello! Kip is an experimental programming language that combines Turkish grammar rules with a type system. Case endings, vowel harmony, and other Turkish morphological features are an integral part of Kip's type-checking process.
 
 This project explores the interaction between programming language design and linguistics. It is not intended for everyday production use; it is a playground for experimentation, tinkering, and discussion.
