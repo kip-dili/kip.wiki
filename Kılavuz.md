@@ -30,7 +30,7 @@ Bu proje, programlama dili tasarımı ile dilbilim arasındaki etkileşimi araş
 
 Kip'te fonksiyon argümanlarını, Türkçedeki ismin halleriyle ayırırız. Böylece sıraya değil, eklerin taşıdığı hale bakılır.
 
-| Hal | Türkçe Adı | Ek | Örnek |
+| Hal | İngilizce Adı | Ek | Örnek |
 |-----|-----------|-----|-------|
 | Yalın hal | Nominative | (yok) | `sıfır` |
 | -i hali | Accusative | -i, -ı, -u, -ü | `sayıyı` |
