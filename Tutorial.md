@@ -32,7 +32,7 @@ In Kip, function arguments are distinguished by Turkish case endings. This means
 
 | Case | Turkish Name | Suffix | Example |
 |-----|-------------|--------|---------|
-| Nominative | Yalin hal | (none) | `sıfır` |
+| Nominative | Yalın hal | (none) | `sıfır` |
 | Accusative | -i hali | -i, -ı, -u, -ü | `sayıyı` |
 | Dative | -e hali | -e, -a | `sayıya` |
 | Locative | -de hali | -de, -da, -te, -ta | `listede` |
@@ -40,7 +40,7 @@ In Kip, function arguments are distinguished by Turkish case endings. This means
 | Genitive | Tamlayan eki | -in, -ın, -un, -ün | `sayının` |
 | Instrumental | -le eki | -le, -la, ile | `sayıyla` |
 | Possessive (3s) | Tamlanan eki | -i, -ı, -u, -ü, -si, -sı | `ardılı` |
-| Conditional | Sart kipi | -sa, -se | `sıfırsa` |
+| Conditional | Şart kipi | -sa, -se | `sıfırsa` |
 
 ### Vowel Harmony
 
