@@ -32,15 +32,15 @@ In Kip, function arguments are distinguished by Turkish case endings. This means
 
 | Case | Turkish Name | Suffix | Example |
 |-----|-------------|--------|---------|
-| Nominative | Yalın hal | (none) | `sıfır` |
+| Nominative | Yalın hal | (none) | `defter` |
 | Accusative | -i hali | -i, -ı, -u, -ü | `sayıyı` |
 | Dative | -e hali | -e, -a | `sayıya` |
 | Locative | -de hali | -de, -da, -te, -ta | `listede` |
 | Ablative | -den hali | -den, -dan, -ten, -tan | `listeden` |
 | Genitive | Tamlayan eki | -in, -ın, -un, -ün | `sayının` |
 | Instrumental | -le eki | -le, -la, ile | `sayıyla` |
-| Possessive (3s) | Tamlanan eki | -i, -ı, -u, -ü, -si, -sı | `ardılı` |
-| Conditional | Şart kipi | -sa, -se | `sıfırsa` |
+| Possessive (3s) | Tamlanan eki | -i, -ı, -u, -ü, -si, -sı | `dosyası` |
+| Conditional | Şart kipi | -sa, -se | `defterse` |
 
 ### Vowel Harmony
 
@@ -119,25 +119,27 @@ Bir boşluk var olamaz.
 Define constants with the `diyelim` form. Kip reads like a Turkish sentence here:
 
 ```
-pazartesiye ilk-gün diyelim.
-salıya ikinci-gün diyelim.
-çarşambaya üçüncü-gün diyelim.
+pazartesiye başlangıç-günü diyelim.
+salıya devam-günü diyelim.
+çarşambaya orta-gün diyelim.
 ```
 
 Things to note:
 - The value being named takes the **dative case**: `pazartesi**ye**`
-- The name is in the base form: `ilk-gün`
-- The syntax reads like a sentence: "Pazartesiye ilk-gün diyelim."
+- The name is in the base form: `başlangıç-günü`
+- The syntax reads like a sentence: "Pazartesiye başlangıç-günü diyelim."
 
 ### Consonant Softening
 
 Turkish consonant softening rules apply; Kip accepts them naturally:
 
 ```
-kitabın kapağına önkapak diyelim.
+yokluğa eksik diyelim.
 ```
 
-`kitap` + `-ın` -> `kitabın` (p -> b softening)
+`yokluk` + `-a` -> `yokluğa` (k -> ğ softening)
+
+We will see the definition of the `yokluk` constructor [later](#optional-type-maybe).
 
 ## Function Definitions
 
@@ -193,11 +195,11 @@ değer yapkıysa,
 You can bind constructor arguments to names:
 
 ```
-(bu öğe listesinin) kopyası,
+(bu öğe listesinin) tersi,
   bu boşsa,
     boş,
   ilkin devama ekiyse,
-    ilkin (devamın kopyasıyla) birleşimidir.
+    (devamın tersiyle) ilkinin ekidir.
 ```
 
 In `ilkin devama ekiyse`, `ilk` and `devam` bind the constructor arguments. This lets you use those names in the body.
@@ -209,8 +211,8 @@ Binder names cannot be repeated within the same pattern branch; this avoids conf
 Hyphenated names can be used to avoid collisions:
 
 ```
-bu-öncülün ardılıysa,
-  bu-öncülün ardılıdır.
+ilk-öğe kalan-listeye ekiyse,
+  kalan-listedır.
 ```
 
 ### Nested Pattern Matching
@@ -218,14 +220,13 @@ bu-öncülün ardılıysa,
 Pattern matches can be nested:
 
 ```
-(bu işaretin) çift-öncülü,
+(bu öğe listelerinin) ilk-listesi-boş-mu,
   bu boşsa,
-    boş,
-  bu-öncülün ardılıysa,
-    (bu-öncül boşsa,
-      boş,
-     bu-öncül-öncülün ardılıysa,
-      bu-öncül-öncülün ardılıdır).
+    doğru,
+  ilk-liste kalan-listelere ekiyse,
+    (ilk-liste boşsa,
+      doğru,
+      değilse, yanlış).
 ```
 
 ### Otherwise (Wildcard)
@@ -258,7 +259,7 @@ Built-in (primitive) types like integers cannot be matched with constructors; yo
 ### Basic Call
 
 ```
-(ikiyle üçün toplamını) yaz.
+("Merhaba "yla "dünya"'nın birleşimini) yaz.
 ```
 
 ### Flexible Argument Order
@@ -289,6 +290,9 @@ selamla.
 
 ## Built-in Types
 
+> [!WARNING]
+> `yerleşik` is reserved for standard-library and compiler-provided definitions. User code should not introduce new `yerleşik` declarations.
+
 ### Integers
 
 ```
@@ -298,17 +302,19 @@ Bir yerleşik tam-sayı olsun.
 Integer operations:
 
 ```
-(bu tam-sayıyla) (şu tam-sayının) toplamı, yerleşiktir.
-(bu tam-sayıyla) (şu tam-sayının) farkı, yerleşiktir.
-(bu tam-sayıyla) (şu tam-sayının) çarpımı, yerleşiktir.
-(bu tam-sayının) öncülü, yerleşiktir.
-(bu tam-sayının) sıfırlığı, yerleşiktir.
-(bu tam-sayıyla) (şu tam-sayının) eşitliği, yerleşiktir.
-(bu tam-sayının) (şu tam-sayıdan) küçüklüğü, yerleşiktir.
-(bu tam-sayının) (şu tam-sayıdan) küçük-eşitliği, yerleşiktir.
-(bu tam-sayının) (şu tam-sayıdan) büyüklüğü, yerleşiktir.
-(bu tam-sayıyla) (şu tam-sayının) büyük-eşitliği, yerleşiktir.
-(bu tam-sayının) faktöriyeli, yerleşiktir.
+(bu tam-sayıyla) (şu tam-sayının) (toplam tam-sayısı), yerleşiktir.
+(bu tam-sayıyla) (şu tam-sayının) (fark tam-sayısı), yerleşiktir.
+(bu tam-sayıyla) (şu tam-sayının) (çarpım tam-sayısı), yerleşiktir.
+(bu tam-sayının) (şu tam-sayıya) (bölüm tam-sayısı), yerleşiktir.
+(bu tam-sayının) (şu tam-sayıyla) (kalan tam-sayısı), yerleşiktir.
+(bu tam-sayıyla) (şu tam-sayıya) (bölünürlük doğruluğu), yerleşiktir.
+(bu tam-sayıyla) (şu tam-sayının) (eşitlik doğruluğu), yerleşiktir.
+(bu tam-sayının) (şu tam-sayıdan) (küçüklük doğruluğu), yerleşiktir.
+(bu tam-sayının) (şu tam-sayıdan) (küçük-eşitlik doğruluğu), yerleşiktir.
+(bu tam-sayının) (şu tam-sayıdan) (büyüklük doğruluğu), yerleşiktir.
+(bu tam-sayıyla) (şu tam-sayının) (büyük-eşitlik doğruluğu), yerleşiktir.
+(bu tam-sayının) (dizge-hal dizgesi), yerleşiktir.
+(bu tam-sayının) (faktöriyel tam-sayısı), yerleşiktir.
 ```
 
 ### Integer Literals
@@ -317,7 +323,7 @@ Numeric literals can be used directly; when taking suffixes, use an apostrophe:
 
 ```
 5'i yaz.
-(5'le 3'ün toplamını) yaz.
+(5'le 8'in toplamını) yaz.
 -1'i yaz.
 ```
 
@@ -336,6 +342,36 @@ String operations:
 ```
 
 The `tam-sayı-hali` conversion may fail; the result is an `olasılık` value.
+
+## Floating-Point Numbers
+
+```
+Bir yerleşik ondalık-sayı olsun.
+```
+
+Floating-point operations:
+
+```
+(bu ondalık-sayıyla) (şu ondalık-sayının) (toplam ondalık-sayısı), yerleşiktir.
+(bu ondalık-sayıyla) (şu ondalık-sayının) (fark ondalık-sayısı), yerleşiktir.
+(bu ondalık-sayıyla) (şu ondalık-sayının) (çarpım ondalık-sayısı), yerleşiktir.
+(bu ondalık-sayının) (şu ondalık-sayıya) (bölüm ondalık-sayısı), yerleşiktir.
+(bu ondalık-sayının) (şu ondalık-sayıyla) (kalan ondalık-sayısı), yerleşiktir.
+(bu ondalık-sayıyla) (şu ondalık-sayıya) (bölünürlük doğruluğu), yerleşiktir.
+(bu ondalık-sayıyla) (şu ondalık-sayının) (eşitlik doğruluğu), yerleşiktir.
+(bu ondalık-sayının) (şu ondalık-sayıdan) (küçüklük doğruluğu), yerleşiktir.
+(bu ondalık-sayının) (şu ondalık-sayıdan) (küçük-eşitlik doğruluğu), yerleşiktir.
+(bu ondalık-sayının) (şu ondalık-sayıdan) (büyüklük doğruluğu), yerleşiktir.
+(bu ondalık-sayıyla) (şu ondalık-sayının) (büyük-eşitlik doğruluğu), yerleşiktir.
+(bu ondalık-sayının) (dizge-hal dizgesi), yerleşiktir.
+```
+
+### Floating-Point Literals
+
+```
+3.14'ü yaz.
+(-0.5'in dizge-halini) yaz.
+```
 
 ### String Literals
 
@@ -625,11 +661,12 @@ The `.iz` file also stores hashes for the compiler and the file, so the cache is
 
 `lib/temel.kip` contains the basic types; standard functions live in related modules:
 
-- Basic types: `doğruluk`, `boşluk`, `olasılık`, `liste`, `yerleşik tam-sayı`, `yerleşik dizge`
+- Basic types: `doğruluk`, `boşluk`, `olasılık`, `liste`, `yerleşik tam-sayı`, `yerleşik ondalık-sayı`, `yerleşik dizge`
 - Extra basic type: `bitim`
 
 - `temel-doğruluk.kip`: `tersi`, `birleşimi`, `kesişimi`
-- `temel-tam-sayı.kip`: `toplamı`, `farkı`, `çarpımı`, `eşitliği`, `küçüklüğü`, `küçük-eşitliği`, `büyüklüğü`, `büyük-eşitliği`, `öncülü`, `sıfırlığı`, `faktöriyeli`
+- `temel-tam-sayı.kip`: `toplam tam-sayısı`, `fark tam-sayısı`, `çarpım tam-sayısı`, `bölüm tam-sayısı`, `kalan tam-sayısı`, `bölünürlük doğruluğu`, `eşitlik doğruluğu`, `küçüklük doğruluğu`, `küçük-eşitlik doğruluğu`, `büyüklük doğruluğu`, `büyük-eşitlik doğruluğu`, `dizge-hal dizgesi`, `faktöriyel tam-sayısı`
+- `temel-ondalık-sayı.kip`: `toplam ondalık-sayısı`, `fark ondalık-sayısı`, `çarpım ondalık-sayısı`, `bölüm ondalık-sayısı`, `kalan ondalık-sayısı`, `bölünürlük doğruluğu`, `eşitlik doğruluğu`, `küçüklük doğruluğu`, `küçük-eşitlik doğruluğu`, `büyüklük doğruluğu`, `büyük-eşitlik doğruluğu`, `dizge-hal dizgesi`
 - `temel-dizge.kip`: `uzunluğu`, `birleşimi`, `tam-sayı-hali` (result: `olasılık`)
 - `temel-liste.kip`: `uzunluğu`, `birleşimi`, `tersi`, `toplamı` (integer list)
 - `temel-etki.kip`: `durmak`, `yazmak` (thing/string), `okumak`, file `okumak`, file `yazmak`
