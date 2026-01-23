@@ -32,15 +32,15 @@ Kip'te fonksiyon argümanlarını, Türkçedeki ismin halleriyle ayırırız. B�
 
 | Hal | İngilizce Adı | Ek | Örnek |
 |-----|-----------|-----|-------|
-| Yalın hal | Nominative | (yok) | `sıfır` |
+| Yalın hal | Nominative | (yok) | `defter` |
 | -i hali | Accusative | -i, -ı, -u, -ü | `sayıyı` |
 | -e hali | Dative | -e, -a | `sayıya` |
 | -de hali | Locative | -de, -da, -te, -ta | `listede` |
 | -den hali | Ablative | -den, -dan, -ten, -tan | `listeden` |
 | Tamlayan eki | Genitive | -in, -ın, -un, -ün | `sayının` |
 | -le eki | Instrumental | -le, -la, ile | `sayıyla` |
-| Tamlanan eki | Possessive (3s) | -i, -ı, -u, -ü, -si, -sı | `ardılı` |
-| Şart kipi | Conditional | -sa, -se | `sıfırsa` |
+| Tamlanan eki | Possessive (3s) | -i, -ı, -u, -ü, -si, -sı | `dosyası` |
+| Şart kipi | Conditional | -sa, -se | `defterse` |
 
 ### Ünlü Uyumu
 
@@ -119,25 +119,27 @@ Bir boşluk var olamaz.
 Sabitleri `diyelim` yapısıyla tanımlarsınız. Kip burada Türkçe bir cümle gibi okunur:
 
 ```
-pazartesiye ilk-gün diyelim.
-salıya ikinci-gün diyelim.
-çarşambaya üçüncü-gün diyelim.
+pazartesiye başlangıç-günü diyelim.
+salıya devam-günü diyelim.
+çarşambaya orta-gün diyelim.
 ```
 
 Burada dikkat etmeniz gerekenler:
 - Tanımlanacak değer **-e hali** alır: `pazartesi**ye**`
-- İsim yalın halde verilir: `ilk-gün`
-- Sözdizimi Türkçe bir cümle gibidir: "Pazartesiye ilk-gün diyelim."
+- İsim yalın halde verilir: `başlangıç-günü`
+- Sözdizimi Türkçe bir cümle gibidir: "Pazartesiye başlangıç-günü diyelim."
 
 ### Ünsüz Yumuşaması
 
 Türkçedeki ünsüz yumuşaması kuralları geçerlidir; Kip bunu doğal şekilde kabul eder:
 
 ```
-kitabın kapağına önkapak diyelim.
+yokluğa eksik diyelim.
 ```
 
-`kitap` + `-ın` → `kitabın` (p → b yumuşaması)
+`yokluk` + `-a` → `yokluğa` (k → ğ yumuşaması)
+
+`yokluk` yapkısının tanımını [sonra](#olasılık-tipi-maybe) göreceğiz.
 
 ## Fonksiyon Tanımı
 
@@ -193,11 +195,11 @@ değer yapkıysa,
 Yapkı argümanlarını bir isme bağlayabilirsiniz:
 
 ```
-(bu öğe listesinin) kopyası,
+(bu öğe listesinin) tersi,
   bu boşsa,
     boş,
   ilkin devama ekiyse,
-    ilkin (devamın kopyasıyla) birleşimidir.
+    (devamın tersiyle) ilkinin ekidir.
 ```
 
 `ilkin devama ekiyse` ifadesinde `ilk` ve `devam`, yapkı argümanlarını bağlar. Böylece gövde içinde bu isimleri rahatça kullanırsınız.
@@ -209,8 +211,8 @@ Bağlayıcı isimleri aynı örüntü dalında tekrar edilemez; bu, kafa karış
 Çakışmaları önlemek için tireli isimler kullanılabilir:
 
 ```
-bu-öncülün ardılıysa,
-  bu-öncülün ardılıdır.
+ilk-öğe kalan-listeye ekiyse,
+  kalan-listedır.
 ```
 
 ### İç İçe Örüntü Eşleştirmesi
@@ -218,14 +220,13 @@ bu-öncülün ardılıysa,
 Örüntü eşleştirmeleri iç içe kullanılabilir:
 
 ```
-(bu işaretin) çift-öncülü,
+(bu öğe listelerinin) ilk-listesi-boş-mu,
   bu boşsa,
-    boş,
-  bu-öncülün ardılıysa,
-    (bu-öncül boşsa,
-      boş,
-     bu-öncül-öncülün ardılıysa,
-      bu-öncül-öncülün ardılıdır).
+    doğru,
+  ilk-liste kalan-listelere ekiyse,
+    (ilk-liste boşsa,
+      doğru,
+      değilse, yanlış).
 ```
 
 ### Değilse (Wildcard)
@@ -258,7 +259,7 @@ Tam-sayılar gibi yerleşik (primitive) tipler yapıcılarla eşleştirilemez; y
 ### Temel Çağrı
 
 ```
-(ikiyle üçün toplamını) yaz.
+("Merhaba "yla "dünya"'nın birleşimini) yaz.
 ```
 
 ### Esnek Argüman Sırası
@@ -289,6 +290,9 @@ selamla.
 
 ## Yerleşik Tipler
 
+> [!WARNING]
+> `yerleşik` yalnızca standart kütüphane ve derleyici tarafından kullanılmalıdır. Kullanıcı kodunda yeni `yerleşik` tanımları yapılmamalıdır.
+
 ### Tam Sayılar
 
 ```
@@ -298,17 +302,19 @@ Bir yerleşik tam-sayı olsun.
 Tam sayı işlemleri:
 
 ```
-(bu tam-sayıyla) (şu tam-sayının) toplamı, yerleşiktir.
-(bu tam-sayıyla) (şu tam-sayının) farkı, yerleşiktir.
-(bu tam-sayıyla) (şu tam-sayının) çarpımı, yerleşiktir.
-(bu tam-sayının) öncülü, yerleşiktir.
-(bu tam-sayının) sıfırlığı, yerleşiktir.
-(bu tam-sayıyla) (şu tam-sayının) eşitliği, yerleşiktir.
-(bu tam-sayının) (şu tam-sayıdan) küçüklüğü, yerleşiktir.
-(bu tam-sayının) (şu tam-sayıdan) küçük-eşitliği, yerleşiktir.
-(bu tam-sayının) (şu tam-sayıdan) büyüklüğü, yerleşiktir.
-(bu tam-sayıyla) (şu tam-sayının) büyük-eşitliği, yerleşiktir.
-(bu tam-sayının) faktöriyeli, yerleşiktir.
+(bu tam-sayıyla) (şu tam-sayının) (toplam tam-sayısı), yerleşiktir.
+(bu tam-sayıyla) (şu tam-sayının) (fark tam-sayısı), yerleşiktir.
+(bu tam-sayıyla) (şu tam-sayının) (çarpım tam-sayısı), yerleşiktir.
+(bu tam-sayının) (şu tam-sayıya) (bölüm tam-sayısı), yerleşiktir.
+(bu tam-sayının) (şu tam-sayıyla) (kalan tam-sayısı), yerleşiktir.
+(bu tam-sayıyla) (şu tam-sayıya) (bölünürlük doğruluğu), yerleşiktir.
+(bu tam-sayıyla) (şu tam-sayının) (eşitlik doğruluğu), yerleşiktir.
+(bu tam-sayının) (şu tam-sayıdan) (küçüklük doğruluğu), yerleşiktir.
+(bu tam-sayının) (şu tam-sayıdan) (küçük-eşitlik doğruluğu), yerleşiktir.
+(bu tam-sayının) (şu tam-sayıdan) (büyüklük doğruluğu), yerleşiktir.
+(bu tam-sayıyla) (şu tam-sayının) (büyük-eşitlik doğruluğu), yerleşiktir.
+(bu tam-sayının) (dizge-hal dizgesi), yerleşiktir.
+(bu tam-sayının) (faktöriyel tam-sayısı), yerleşiktir.
 ```
 
 ### Tam Sayı Sabitleri
@@ -317,7 +323,7 @@ Sayı sabitleri doğrudan kullanılabilir, ek alırken kesme işareti kullanıl�
 
 ```
 5'i yaz.
-(5'le 3'ün toplamını) yaz.
+(5'le 8'in toplamını) yaz.
 -1'i yaz.
 ```
 
@@ -336,6 +342,36 @@ Dizge işlemleri:
 ```
 
 `tam-sayı-hali` dönüşümünde başarısızlık olasılığı vardır; sonuç bir `olasılık` değeridir.
+
+## Ondalık Sayılar
+
+```
+Bir yerleşik ondalık-sayı olsun.
+```
+
+Ondalık sayı işlemleri:
+
+```
+(bu ondalık-sayıyla) (şu ondalık-sayının) (toplam ondalık-sayısı), yerleşiktir.
+(bu ondalık-sayıyla) (şu ondalık-sayının) (fark ondalık-sayısı), yerleşiktir.
+(bu ondalık-sayıyla) (şu ondalık-sayının) (çarpım ondalık-sayısı), yerleşiktir.
+(bu ondalık-sayının) (şu ondalık-sayıya) (bölüm ondalık-sayısı), yerleşiktir.
+(bu ondalık-sayının) (şu ondalık-sayıyla) (kalan ondalık-sayısı), yerleşiktir.
+(bu ondalık-sayıyla) (şu ondalık-sayıya) (bölünürlük doğruluğu), yerleşiktir.
+(bu ondalık-sayıyla) (şu ondalık-sayının) (eşitlik doğruluğu), yerleşiktir.
+(bu ondalık-sayının) (şu ondalık-sayıdan) (küçüklük doğruluğu), yerleşiktir.
+(bu ondalık-sayının) (şu ondalık-sayıdan) (küçük-eşitlik doğruluğu), yerleşiktir.
+(bu ondalık-sayının) (şu ondalık-sayıdan) (büyüklük doğruluğu), yerleşiktir.
+(bu ondalık-sayıyla) (şu ondalık-sayının) (büyük-eşitlik doğruluğu), yerleşiktir.
+(bu ondalık-sayının) (dizge-hal dizgesi), yerleşiktir.
+```
+
+### Ondalık Sayı Sabitleri
+
+```
+3.14'ü yaz.
+(-0.5'in dizge-halini) yaz.
+```
 
 ### Dizge Sabitleri
 
@@ -625,11 +661,12 @@ Kip, her `.kip` dosyasının ayrıştırılmış ve tip denetlenmiş halini ayn�
 
 `lib/temel.kip` dosyası temel tipleri içerir; standart fonksiyonlar ilgili modüllerdedir:
 
-- Temel tipler: `doğruluk`, `boşluk`, `olasılık`, `liste`, `yerleşik tam-sayı`, `yerleşik dizge`
+- Temel tipler: `doğruluk`, `boşluk`, `olasılık`, `liste`, `yerleşik tam-sayı`, `yerleşik ondalık-sayı`, `yerleşik dizge`
 - Ek temel tip: `bitim`
 
 - `temel-doğruluk.kip`: `tersi`, `birleşimi`, `kesişimi`
-- `temel-tam-sayı.kip`: `toplamı`, `farkı`, `çarpımı`, `eşitliği`, `küçüklüğü`, `küçük-eşitliği`, `büyüklüğü`, `büyük-eşitliği`, `öncülü`, `sıfırlığı`, `faktöriyeli`
+- `temel-tam-sayı.kip`: `toplam tam-sayısı`, `fark tam-sayısı`, `çarpım tam-sayısı`, `bölüm tam-sayısı`, `kalan tam-sayısı`, `bölünürlük doğruluğu`, `eşitlik doğruluğu`, `küçüklük doğruluğu`, `küçük-eşitlik doğruluğu`, `büyüklük doğruluğu`, `büyük-eşitlik doğruluğu`, `dizge-hal dizgesi`, `faktöriyel tam-sayısı`
+- `temel-ondalık-sayı.kip`: `toplam ondalık-sayısı`, `fark ondalık-sayısı`, `çarpım ondalık-sayısı`, `bölüm ondalık-sayısı`, `kalan ondalık-sayısı`, `bölünürlük doğruluğu`, `eşitlik doğruluğu`, `küçüklük doğruluğu`, `küçük-eşitlik doğruluğu`, `büyüklük doğruluğu`, `büyük-eşitlik doğruluğu`, `dizge-hal dizgesi`
 - `temel-dizge.kip`: `uzunluğu`, `birleşimi`, `tam-sayı-hali` (sonuç: `olasılık`)
 - `temel-liste.kip`: `uzunluğu`, `birleşimi`, `tersi`, `toplamı` (tam-sayı listesi)
 - `temel-etki.kip`: `durmak`, `yazmak` (şey/dizge), `okumak`, dosyadan `okumak`, dosyaya `yazmak`
