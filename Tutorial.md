@@ -282,7 +282,7 @@ Effectful functions defined in the infinitive (-mak/-mek) can be called in the i
 
 ```
 selamlamak,
-  isim olarak okuyup,
+  isim için okuyup,
   ("Merhaba "yla ismin birleşimini) yazmaktır.
 
 selamla.
@@ -442,11 +442,11 @@ You can sequence multiple operations with the converb suffixes `-ip/-ıp/-up/-ü
 
 ### Binding
 
-Use `olarak` to bind the result of an expression to a name:
+Use `için` to bind the result of an expression to a name:
 
 ```
 selamlamak,
-  isim olarak okuyup,
+  isim için okuyup,
   ("Merhaba "yla ismin birleşimini) yazmaktır.
 
 selamla.
@@ -644,7 +644,7 @@ değer bağlayıcının yapkısıysa, bağlayıcıyı-kullanan-sonuç.
 
 ```
 ifade1ip, ifade2.
-isim olarak ifadeyi, ismi-kullanan-ifade.
+isim için ifadeyi, ismi-kullanan-ifade.
 değeri yaz.
 ```
 
