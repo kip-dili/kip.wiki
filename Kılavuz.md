@@ -282,7 +282,7 @@ Mastar (-mak/-mek) biçiminde tanımlanan etkili fonksiyonlar, emir kipinde ça�
 
 ```
 selamlamak,
-  isim olarak okuyup,
+  isim için okuyup,
   ("Merhaba "yla ismin birleşimini) yazmaktır.
 
 selamla.
@@ -442,11 +442,11 @@ Dosyadan okuma, `olasılık` tipi döndürür:
 
 ### Bağlama (Binding)
 
-`olarak` ile bir ifadenin sonucunu isme bağlayabilirsiniz:
+`için` ile bir ifadenin sonucunu isme bağlayabilirsiniz:
 
 ```
 selamlamak,
-  isim olarak okuyup,
+  isim için okuyup,
   ("Merhaba "yla ismin birleşimini) yazmaktır.
 
 selamla.
@@ -644,7 +644,7 @@ değer bağlayıcının yapkısıysa, bağlayıcıyı-kullanan-sonuç.
 
 ```
 ifade1ip, ifade2.
-isim olarak ifadeyi, ismi-kullanan-ifade.
+isim için ifadeyi, ismi-kullanan-ifade.
 değeri yaz.
 ```
 
