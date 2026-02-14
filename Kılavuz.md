@@ -154,7 +154,7 @@ yokluğa eksik diyelim.
 
 ```
 (bu doğruluğun) tersi,
-  bu doğruysa, yanlış,
+  bu doğruysa, yanlış;
   yanlışsa, doğrudur.
 ```
 
@@ -168,7 +168,7 @@ Bu tanımda:
 ```
 (bu öğe listesiyle) (şu öğe listesinin) birleşimi,
   bu boşsa,
-    şu,
+    şu;
   ilkin devama ekiyse,
     ilkin (devamla şunun birleşimine) ekidir.
 ```
@@ -197,7 +197,7 @@ Yapkı argümanlarını bir isme bağlayabilirsiniz:
 ```
 (bu öğe listesinin) tersi,
   bu boşsa,
-    boş,
+    boş;
   ilkin devama ekiyse,
     (devamın tersiyle) ilkinin ekidir.
 ```
@@ -222,10 +222,10 @@ ilk-öğe kalan-listeye ekiyse,
 ```
 (bu öğe listelerinin) ilk-listesi-boş-mu,
   bu boşsa,
-    doğru,
+    doğru;
   ilk-liste kalan-listelere ekiyse,
     (ilk-liste boşsa,
-      doğru,
+      doğru;
       değilse, yanlış).
 ```
 
@@ -235,7 +235,7 @@ Kalan tüm olasılıkları kapsamak için `değilse` kullanılır:
 
 ```
 (bu doğruluğun) tersi,
-  bu doğruysa, yanlış,
+  bu doğruysa, yanlış;
   değilse, doğru.
 ```
 
@@ -246,7 +246,7 @@ Eşleştirme bir ifade olarak da kullanılabilir ve denetlenen ifade basit bir d
 ```
 (bu dizgenin) sayının-bir-fazlası,
   ((bunun tam-sayı-hali)
-    yokluksa, 0,
+    yokluksa, 0;
     n'nin varlığıysa, (n'nin 1'le toplamıdır)).
 ```
 
@@ -422,7 +422,7 @@ Dosyadan okuma, `olasılık` tipi döndürür:
   ("./tests/yazı.tmp"'den okumak)
     yokluksa,
       "Okunamadı." yazmaktır,
-    metnin varlığıysa,
+    metnin varlığıysa;
       metni yazmaktır.
 
 çalıştır.
@@ -507,25 +507,25 @@ Bu ifade diğer dillerdeki `[true, false]` listesi gibi düşünülebilir.
 ```
 (bu öğe listesinin) uzunluğu,
   bu boşsa,
-    0,
+    0;
   ilkin devama ekiyse,
     (devamın uzunluğuyla) 1'in toplamıdır.
 
 (bu öğe listesiyle) (şu öğe listesinin) birleşimi,
   bu boşsa,
-    şu,
+    şu;
   ilkin devama ekiyse,
     ilkin (devamla şunun birleşimine) ekidir.
 
 (bu öğe listesinin) tersi,
   bu boşsa,
-    boş,
+    boş;
   ilkin devama ekiyse,
     (devamın tersiyle) (ilkin boşa ekinin) birleşimidir.
 
 (bu tam-sayı listesinin) toplamı,
   bu boşsa,
-    0,
+    0;
   ilkin devama ekiyse,
     ilkin (devamın toplamıyla) toplamıdır.
 ```
@@ -543,7 +543,7 @@ ya da bir öğenin varlığı olabilir.
 ```
 (bu dizgenin) sayıya-çevrimi,
   ((bunun tam-sayı-hali)
-    yokluksa, yokluğudur,
+    yokluksa, yokluğudur;
     n'nin varlığıysa, n'nin varlığıdır).
 ```
 
@@ -579,7 +579,7 @@ Aynı isimde farklı tipli fonksiyonlar tanımlanabilir:
 
 (bu doğrulukla) (şu doğruluğun) birleşimi,
   bu doğruysa,
-    doğru,
+    doğru;
   yanlışsa,
     şudur.
 
