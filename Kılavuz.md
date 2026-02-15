@@ -115,30 +115,29 @@ Bir boşluk var olamaz.
 
 ## Sabit Tanımlama
 
-Sabitleri `diyelim` yapısıyla tanımlarsınız. Kip burada Türkçe bir cümle gibi okunur:
+Sabitleri solda isim, sağda yüklem olacak şekilde tanımlarsınız:
 
 ```
-pazartesiye başlangıç-günü diyelim.
-salıya devam-günü diyelim.
-çarşambaya orta-gün diyelim.
+başlangıç-günü, pazartesidir.
+devam-günü, salıdır.
+orta-gün, çarşambadır.
 ```
 
 Burada dikkat etmeniz gerekenler:
-- Tanımlanacak değer **-e hali** alır: `pazartesi**ye**`
-- İsim yalın halde verilir: `başlangıç-günü`
-- Sözdizimi Türkçe bir cümle gibidir: "Pazartesiye başlangıç-günü diyelim."
+- İsim solda yer alır: `başlangıç-günü`
+- Değer, ek-eylem ekiyle verilir: `pazartesi**dir**`
+- Sözdizimi yine Türkçe bir cümle gibi okunur: "Başlangıç-günü, pazartesidir."
 
 ### Ünsüz Yumuşaması
 
 Türkçedeki ünsüz yumuşaması kuralları geçerlidir; Kip bunu doğal şekilde kabul eder:
 
 ```
-yokluğa eksik diyelim.
+(bu ağaca) bakmak,
+  durmaktır.
 ```
 
-`yokluk` + `-a` → `yokluğa` (k → ğ yumuşaması)
-
-`yokluk` yapkısının tanımını [sonra](#olasılık-tipi-maybe) göreceğiz.
+`ağaç` + `-a` → `ağaca` (ç → c yumuşaması)
 
 ## Fonksiyon Tanımı
 
@@ -616,7 +615,7 @@ Bir boş-tip var olamaz.
 ### Sabit Tanımı
 
 ```
-değere isim diyelim.
+isim, değerdir.
 ```
 
 ### Fonksiyon Tanımı
@@ -663,12 +662,12 @@ Kip, her `.kip` dosyasının ayrıştırılmış ve tip denetlenmiş halini ayn�
 - Temel tipler: `doğruluk`, `boşluk`, `olasılık`, `liste`, `yerleşik tam-sayı`, `yerleşik ondalık-sayı`, `yerleşik dizge`
 - Ek temel tip: `bitim`
 
-- `temel-doğruluk.kip`: `tersi`, `birleşimi`, `kesişimi`
-- `temel-tam-sayı.kip`: `toplam tam-sayısı`, `fark tam-sayısı`, `çarpım tam-sayısı`, `bölüm tam-sayısı`, `kalan tam-sayısı`, `bölünürlük doğruluğu`, `eşitlik doğruluğu`, `küçüklük doğruluğu`, `küçük-eşitlik doğruluğu`, `büyüklük doğruluğu`, `büyük-eşitlik doğruluğu`, `dizge-hal dizgesi`, `faktöriyel tam-sayısı`
-- `temel-ondalık-sayı.kip`: `toplam ondalık-sayısı`, `fark ondalık-sayısı`, `çarpım ondalık-sayısı`, `bölüm ondalık-sayısı`, `kalan ondalık-sayısı`, `bölünürlük doğruluğu`, `eşitlik doğruluğu`, `küçüklük doğruluğu`, `küçük-eşitlik doğruluğu`, `büyüklük doğruluğu`, `büyük-eşitlik doğruluğu`, `dizge-hal dizgesi`
-- `temel-dizge.kip`: `uzunluğu`, `birleşimi`, `tam-sayı-hali` (sonuç: `olasılık`)
-- `temel-liste.kip`: `uzunluğu`, `birleşimi`, `tersi`, `toplamı` (tam-sayı listesi)
-- `temel-etki.kip`: `durmak`, `yazmak` (şey/dizge), `okumak`, dosyadan `okumak`, dosyaya `yazmak`
+- `lib/temel/doğruluk.kip`: `tersi`, `birleşimi`, `kesişimi`
+- `lib/temel/tam-sayı.kip`: `toplam tam-sayısı`, `fark tam-sayısı`, `çarpım tam-sayısı`, `bölüm tam-sayısı`, `kalan tam-sayısı`, `bölünürlük doğruluğu`, `eşitlik doğruluğu`, `küçüklük doğruluğu`, `küçük-eşitlik doğruluğu`, `büyüklük doğruluğu`, `büyük-eşitlik doğruluğu`, `dizge-hal dizgesi`, `faktöriyel tam-sayısı`
+- `lib/temel/ondalık-sayı.kip`: `toplam ondalık-sayısı`, `fark ondalık-sayısı`, `çarpım ondalık-sayısı`, `bölüm ondalık-sayısı`, `kalan ondalık-sayısı`, `bölünürlük doğruluğu`, `eşitlik doğruluğu`, `küçüklük doğruluğu`, `küçük-eşitlik doğruluğu`, `büyüklük doğruluğu`, `büyük-eşitlik doğruluğu`, `dizge-hal dizgesi`
+- `lib/temel/dizge.kip`: `uzunluğu`, `birleşimi`, `tam-sayı-hali` (sonuç: `olasılık`)
+- `lib/temel/liste.kip`: `uzunluğu`, `birleşimi`, `tersi`, `toplamı` (tam-sayı listesi)
+- `lib/temel/etki.kip`: `durmak`, `yazmak` (şey/dizge), `okumak`, dosyadan `okumak`, dosyaya `yazmak`
 
 ## Önemli Notlar
 
