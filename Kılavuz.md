@@ -52,8 +52,7 @@ Kip'te boşluklu isimler kullanılmaz; bunun yerine kelimeleri tire (-) ile birl
 
 ```
 tam-sayı
-işaretli-sayı
-öğe-listesi
+ondalık-sayı
 ```
 
 ## Veri Tipleri
