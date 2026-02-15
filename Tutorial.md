@@ -52,8 +52,7 @@ Kip does not use names with spaces; instead, combine words with a hyphen (-):
 
 ```
 tam-sayı
-işaretli-sayı
-öğe-listesi
+ondalık-sayı
 ```
 
 ## Data Types
@@ -154,7 +153,7 @@ We will see the definition of the `yokluk` constructor [later](#optional-type-ma
 
 ```
 (bu doğruluğun) tersi,
-  bu doğruysa, yanlış,
+  bu doğruysa, yanlış;
   yanlışsa, doğrudur.
 ```
 
@@ -168,7 +167,7 @@ In this definition:
 ```
 (bu öğe listesiyle) (şu öğe listesinin) birleşimi,
   bu boşsa,
-    şu,
+    şu;
   ilkin devama ekiyse,
     ilkin (devamla şunun birleşimine) ekidir.
 ```
@@ -197,7 +196,7 @@ You can bind constructor arguments to names:
 ```
 (bu öğe listesinin) tersi,
   bu boşsa,
-    boş,
+    boş;
   ilkin devama ekiyse,
     (devamın tersiyle) ilkinin ekidir.
 ```
@@ -222,10 +221,10 @@ Pattern matches can be nested:
 ```
 (bu öğe listelerinin) ilk-listesi-boş-mu,
   bu boşsa,
-    doğru,
+    doğru;
   ilk-liste kalan-listelere ekiyse,
     (ilk-liste boşsa,
-      doğru,
+      doğru;
       değilse, yanlış).
 ```
 
@@ -235,7 +234,7 @@ Use `değilse` to cover all remaining cases:
 
 ```
 (bu doğruluğun) tersi,
-  bu doğruysa, yanlış,
+  bu doğruysa, yanlış;
   değilse, doğru.
 ```
 
@@ -246,7 +245,7 @@ A match can also be used as an expression, and the scrutinee does not need to be
 ```
 (bu dizgenin) sayının-bir-fazlası,
   ((bunun tam-sayı-hali)
-    yokluksa, 0,
+    yokluksa, 0;
     n'nin varlığıysa, (n'nin 1'le toplamıdır)).
 ```
 
@@ -421,7 +420,7 @@ Reading from a file returns an `olasılık` type:
 çalıştırmak,
   ("./tests/yazı.tmp"'den okumak)
     yokluksa,
-      "Okunamadı." yazmaktır,
+      "Okunamadı." yazmaktır;
     metnin varlığıysa,
       metni yazmaktır.
 
@@ -507,25 +506,25 @@ This can be thought of like `[true, false]` in other languages.
 ```
 (bu öğe listesinin) uzunluğu,
   bu boşsa,
-    0,
+    0;
   ilkin devama ekiyse,
     (devamın uzunluğuyla) 1'in toplamıdır.
 
 (bu öğe listesiyle) (şu öğe listesinin) birleşimi,
   bu boşsa,
-    şu,
+    şu;
   ilkin devama ekiyse,
     ilkin (devamla şunun birleşimine) ekidir.
 
 (bu öğe listesinin) tersi,
   bu boşsa,
-    boş,
+    boş;
   ilkin devama ekiyse,
     (devamın tersiyle) (ilkin boşa ekinin) birleşimidir.
 
 (bu tam-sayı listesinin) toplamı,
   bu boşsa,
-    0,
+    0;
   ilkin devama ekiyse,
     ilkin (devamın toplamıyla) toplamıdır.
 ```
@@ -543,7 +542,7 @@ By matching on `yokluk` and `varlık`, you can write safe conversions:
 ```
 (bu dizgenin) sayıya-çevrimi,
   ((bunun tam-sayı-hali)
-    yokluksa, yokluğudur,
+    yokluksa, yokluğudur;
     n'nin varlığıysa, n'nin varlığıdır).
 ```
 
@@ -579,7 +578,7 @@ You can define functions with the same name but different types:
 
 (bu doğrulukla) (şu doğruluğun) birleşimi,
   bu doğruysa,
-    doğru,
+    doğru;
   yanlışsa,
     şudur.
 
