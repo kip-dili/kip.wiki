@@ -115,30 +115,29 @@ Bir boşluk var olamaz.
 
 ## Constant Definitions
 
-Define constants with the `diyelim` form. Kip reads like a Turkish sentence here:
+Define constants by writing the name on the left and the value with a copula on the right:
 
 ```
-pazartesiye başlangıç-günü diyelim.
-salıya devam-günü diyelim.
-çarşambaya orta-gün diyelim.
+başlangıç-günü, pazartesidir.
+devam-günü, salıdır.
+orta-gün, çarşambadır.
 ```
 
 Things to note:
-- The value being named takes the **dative case**: `pazartesi**ye**`
-- The name is in the base form: `başlangıç-günü`
-- The syntax reads like a sentence: "Pazartesiye başlangıç-günü diyelim."
+- The name comes first: `başlangıç-günü`
+- The value is written with a copula suffix: `pazartesi**dir**`
+- The syntax still reads like a Turkish sentence: "Başlangıç-günü, pazartesidir."
 
 ### Consonant Softening
 
 Turkish consonant softening rules apply; Kip accepts them naturally:
 
 ```
-yokluğa eksik diyelim.
+(bu ağaca) bakmak,
+  durmaktır.
 ```
 
-`yokluk` + `-a` -> `yokluğa` (k -> ğ softening)
-
-We will see the definition of the `yokluk` constructor [later](#optional-type-maybe).
+`ağaç` + `-a` -> `ağaca` (ç -> c softening)
 
 ## Function Definitions
 
@@ -616,7 +615,7 @@ Bir boş-tip var olamaz.
 ### Constant Definition
 
 ```
-değere isim diyelim.
+isim, değerdir.
 ```
 
 ### Function Definitions
@@ -663,12 +662,12 @@ The `.iz` file also stores hashes for the compiler and the file, so the cache is
 - Basic types: `doğruluk`, `boşluk`, `olasılık`, `liste`, `yerleşik tam-sayı`, `yerleşik ondalık-sayı`, `yerleşik dizge`
 - Extra basic type: `bitim`
 
-- `temel-doğruluk.kip`: `tersi`, `birleşimi`, `kesişimi`
-- `temel-tam-sayı.kip`: `toplam tam-sayısı`, `fark tam-sayısı`, `çarpım tam-sayısı`, `bölüm tam-sayısı`, `kalan tam-sayısı`, `bölünürlük doğruluğu`, `eşitlik doğruluğu`, `küçüklük doğruluğu`, `küçük-eşitlik doğruluğu`, `büyüklük doğruluğu`, `büyük-eşitlik doğruluğu`, `dizge-hal dizgesi`, `faktöriyel tam-sayısı`
-- `temel-ondalık-sayı.kip`: `toplam ondalık-sayısı`, `fark ondalık-sayısı`, `çarpım ondalık-sayısı`, `bölüm ondalık-sayısı`, `kalan ondalık-sayısı`, `bölünürlük doğruluğu`, `eşitlik doğruluğu`, `küçüklük doğruluğu`, `küçük-eşitlik doğruluğu`, `büyüklük doğruluğu`, `büyük-eşitlik doğruluğu`, `dizge-hal dizgesi`
-- `temel-dizge.kip`: `uzunluğu`, `birleşimi`, `tam-sayı-hali` (result: `olasılık`)
-- `temel-liste.kip`: `uzunluğu`, `birleşimi`, `tersi`, `toplamı` (integer list)
-- `temel-etki.kip`: `durmak`, `yazmak` (thing/string), `okumak`, file `okumak`, file `yazmak`
+- `lib/temel/doğruluk.kip`: `tersi`, `birleşimi`, `kesişimi`
+- `lib/temel/tam-sayı.kip`: `toplam tam-sayısı`, `fark tam-sayısı`, `çarpım tam-sayısı`, `bölüm tam-sayısı`, `kalan tam-sayısı`, `bölünürlük doğruluğu`, `eşitlik doğruluğu`, `küçüklük doğruluğu`, `küçük-eşitlik doğruluğu`, `büyüklük doğruluğu`, `büyük-eşitlik doğruluğu`, `dizge-hal dizgesi`, `faktöriyel tam-sayısı`
+- `lib/temel/ondalık-sayı.kip`: `toplam ondalık-sayısı`, `fark ondalık-sayısı`, `çarpım ondalık-sayısı`, `bölüm ondalık-sayısı`, `kalan ondalık-sayısı`, `bölünürlük doğruluğu`, `eşitlik doğruluğu`, `küçüklük doğruluğu`, `küçük-eşitlik doğruluğu`, `büyüklük doğruluğu`, `büyük-eşitlik doğruluğu`, `dizge-hal dizgesi`
+- `lib/temel/dizge.kip`: `uzunluğu`, `birleşimi`, `tam-sayı-hali` (result: `olasılık`)
+- `lib/temel/liste.kip`: `uzunluğu`, `birleşimi`, `tersi`, `toplamı` (integer list)
+- `lib/temel/etki.kip`: `durmak`, `yazmak` (thing/string), `okumak`, file `okumak`, file `yazmak`
 
 ## Important Notes
 
